@@ -1,7 +1,8 @@
 from app import mysql
+import MySQLdb.cursors  
 
 def selectAll():
-    cursor= mysql.connection.cursor()
+    cursor= mysql.connection.cursor(MySQLdb.cursors.DictCursor) #Se convierte a diccionario para obtener la clave y valor de esta consulta
     cursor.execute("SELECT * FROM tb_alumnos WHERE state=1")
     result= cursor.fetchall() #Aqui se almacena la informacion que se obutvo de la cosulta
     cursor.close() #se cierra la conexion

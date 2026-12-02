@@ -25,7 +25,7 @@ def guardar():
 
 
 #ruta para consultar todo, es con el metodo GET ya que es consulta. 
-@controladorAlumnoBP.route('/consultartodo') #Aqui no lleva metodo ya que si no lleva es por default GET
+@controladorAlumnoBP.route('/consultarAlumno') #Aqui no lleva metodo ya que si no lleva es por default GET
 def consultartodo():
     try:
         alumnos = selectAll()
@@ -56,9 +56,8 @@ def actualizar():
 
 
 #ruta para eliminar, se utiliza el metodo DELETE
-@controladorAlumnoBP.route('/eliminarAlumno' , methods=['PUT'])
-def eliminar():
-    id = request.form.get('id', '').strip()
+@controladorAlumnoBP.route('/eliminarAlumno/<int:id>', methods=['PUT'])
+def eliminar(id):
     
     try:
         softDeleteEstudiantes(id)
